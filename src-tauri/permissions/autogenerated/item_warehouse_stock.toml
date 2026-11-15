@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-item-warehouse-stock"
+description = "Enables the item_warehouse_stock command without any pre-configured scope."
+commands.allow = ["item_warehouse_stock"]
+
+[[permission]]
+identifier = "deny-item-warehouse-stock"
+description = "Denies the item_warehouse_stock command without any pre-configured scope."
+commands.deny = ["item_warehouse_stock"]

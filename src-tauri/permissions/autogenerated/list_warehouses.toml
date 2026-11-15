@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-list-warehouses"
+description = "Enables the list_warehouses command without any pre-configured scope."
+commands.allow = ["list_warehouses"]
+
+[[permission]]
+identifier = "deny-list-warehouses"
+description = "Denies the list_warehouses command without any pre-configured scope."
+commands.deny = ["list_warehouses"]

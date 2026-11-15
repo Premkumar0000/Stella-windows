@@ -1,0 +1,17 @@
+node_modules/
+/build/
+/.svelte-kit/
+/target/
+src-tauri/target/
+src-tauri/gen/
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+# Vendor licence-signing keys must never be committed.
+*.stellakey
+vendor-keys/

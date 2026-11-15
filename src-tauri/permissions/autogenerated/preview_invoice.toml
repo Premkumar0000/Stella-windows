@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-preview-invoice"
+description = "Enables the preview_invoice command without any pre-configured scope."
+commands.allow = ["preview_invoice"]
+
+[[permission]]
+identifier = "deny-preview-invoice"
+description = "Denies the preview_invoice command without any pre-configured scope."
+commands.deny = ["preview_invoice"]

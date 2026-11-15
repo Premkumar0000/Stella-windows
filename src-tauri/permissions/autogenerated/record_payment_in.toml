@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-record-payment-in"
+description = "Enables the record_payment_in command without any pre-configured scope."
+commands.allow = ["record_payment_in"]
+
+[[permission]]
+identifier = "deny-record-payment-in"
+description = "Denies the record_payment_in command without any pre-configured scope."
+commands.deny = ["record_payment_in"]

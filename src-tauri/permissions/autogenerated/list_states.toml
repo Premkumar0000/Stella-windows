@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-list-states"
+description = "Enables the list_states command without any pre-configured scope."
+commands.allow = ["list_states"]
+
+[[permission]]
+identifier = "deny-list-states"
+description = "Denies the list_states command without any pre-configured scope."
+commands.deny = ["list_states"]

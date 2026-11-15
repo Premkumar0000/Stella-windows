@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-list-money-accounts"
+description = "Enables the list_money_accounts command without any pre-configured scope."
+commands.allow = ["list_money_accounts"]
+
+[[permission]]
+identifier = "deny-list-money-accounts"
+description = "Denies the list_money_accounts command without any pre-configured scope."
+commands.deny = ["list_money_accounts"]

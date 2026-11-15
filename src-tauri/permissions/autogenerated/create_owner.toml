@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-create-owner"
+description = "Enables the create_owner command without any pre-configured scope."
+commands.allow = ["create_owner"]
+
+[[permission]]
+identifier = "deny-create-owner"
+description = "Denies the create_owner command without any pre-configured scope."
+commands.deny = ["create_owner"]

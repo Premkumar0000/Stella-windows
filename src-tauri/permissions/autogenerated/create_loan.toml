@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-create-loan"
+description = "Enables the create_loan command without any pre-configured scope."
+commands.allow = ["create_loan"]
+
+[[permission]]
+identifier = "deny-create-loan"
+description = "Denies the create_loan command without any pre-configured scope."
+commands.deny = ["create_loan"]

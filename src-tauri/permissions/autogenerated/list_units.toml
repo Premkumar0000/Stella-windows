@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-list-units"
+description = "Enables the list_units command without any pre-configured scope."
+commands.allow = ["list_units"]
+
+[[permission]]
+identifier = "deny-list-units"
+description = "Denies the list_units command without any pre-configured scope."
+commands.deny = ["list_units"]

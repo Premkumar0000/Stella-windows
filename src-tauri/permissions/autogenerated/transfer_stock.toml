@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-transfer-stock"
+description = "Enables the transfer_stock command without any pre-configured scope."
+commands.allow = ["transfer_stock"]
+
+[[permission]]
+identifier = "deny-transfer-stock"
+description = "Denies the transfer_stock command without any pre-configured scope."
+commands.deny = ["transfer_stock"]

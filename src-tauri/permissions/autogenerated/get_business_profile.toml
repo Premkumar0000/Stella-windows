@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-business-profile"
+description = "Enables the get_business_profile command without any pre-configured scope."
+commands.allow = ["get_business_profile"]
+
+[[permission]]
+identifier = "deny-get-business-profile"
+description = "Denies the get_business_profile command without any pre-configured scope."
+commands.deny = ["get_business_profile"]

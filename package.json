@@ -1,0 +1,35 @@
+{
+  "name": "stella",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stella — offline-first business management, GST billing and accounting for Indian businesses.",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "test": "vitest run",
+    "test:rust": "cargo test --workspace",
+    "tauri": "tauri",
+    "check:commands": "python3 scripts/check-commands.py",
+    "verify": "npm run check && npm test && npm run check:commands && cargo test --workspace"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.12.4"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "4.0.1",
+    "@sveltejs/kit": "3.2.0",
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "@tauri-apps/cli": "2.12.4",
+    "svelte": "5.57.3",
+    "svelte-check": "4.7.8",
+    "typescript": "6.0.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  }
+}

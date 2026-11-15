@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-my-pin"
+description = "Enables the set_my_pin command without any pre-configured scope."
+commands.allow = ["set_my_pin"]
+
+[[permission]]
+identifier = "deny-set-my-pin"
+description = "Denies the set_my_pin command without any pre-configured scope."
+commands.deny = ["set_my_pin"]

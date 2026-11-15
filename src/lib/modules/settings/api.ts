@@ -1,0 +1,20 @@
+import { call } from '#lib/services/ipc.ts';
+import type { BackupInfo, BusinessProfile, DemoSummary, NewBusiness, RoleInfo, StaffUser } from '#lib/types/api.ts';
+
+export const getProfile = () => call<BusinessProfile>('get_business_profile');
+export const updateBusiness = (input: NewBusiness) => call<BusinessProfile>('update_business', { input });
+export const getSettings = () => call<Record<string, string>>('get_settings');
+export const setSetting = (key: string, value: string) => call<void>('set_setting', { key, value });
+export const listUsers = () => call<StaffUser[]>('list_users');
+export const listRoles = () => call<RoleInfo[]>('list_roles');
+export const addUser = (input: { username: string; displayName: string; password: string; roleKey: string }) => call<StaffUser>('add_user', { input });
+export const setUserRole = (userId: string, roleKey: string) => call<void>('set_user_role', { userId, roleKey });
+export const setUserActive = (userId: string, active: boolean) => call<void>('set_user_active', { userId, active });
+export const resetUserPassword = (userId: string, password: string) => call<void>('reset_user_password', { userId, password });
+export const changeMyPassword = (current: string, newPassword: string) => call<void>('change_my_password', { current, newPassword });
+export const setMyPin = (pin: string | null) => call<void>('set_my_pin', { pin });
+export const addSampleData = () => call<DemoSummary>('add_sample_data');
+export const createBackup = (password: string) => call<BackupInfo | null>('create_backup', { password });
+export const chooseBackupFile = () => call<string | null>('choose_backup_file');
+export const inspectBackup = (password: string) => call<BackupInfo>('inspect_backup', { password });
+export const restoreBackup = (password: string) => call<void>('restore_backup', { password });

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-list-cheques"
+description = "Enables the list_cheques command without any pre-configured scope."
+commands.allow = ["list_cheques"]
+
+[[permission]]
+identifier = "deny-list-cheques"
+description = "Denies the list_cheques command without any pre-configured scope."
+commands.deny = ["list_cheques"]

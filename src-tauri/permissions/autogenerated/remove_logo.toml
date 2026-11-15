@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-remove-logo"
+description = "Enables the remove_logo command without any pre-configured scope."
+commands.allow = ["remove_logo"]
+
+[[permission]]
+identifier = "deny-remove-logo"
+description = "Denies the remove_logo command without any pre-configured scope."
+commands.deny = ["remove_logo"]

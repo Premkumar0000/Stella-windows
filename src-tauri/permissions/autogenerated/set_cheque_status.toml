@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-cheque-status"
+description = "Enables the set_cheque_status command without any pre-configured scope."
+commands.allow = ["set_cheque_status"]
+
+[[permission]]
+identifier = "deny-set-cheque-status"
+description = "Denies the set_cheque_status command without any pre-configured scope."
+commands.deny = ["set_cheque_status"]

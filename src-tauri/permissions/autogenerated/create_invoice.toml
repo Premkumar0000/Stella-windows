@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-create-invoice"
+description = "Enables the create_invoice command without any pre-configured scope."
+commands.allow = ["create_invoice"]
+
+[[permission]]
+identifier = "deny-create-invoice"
+description = "Denies the create_invoice command without any pre-configured scope."
+commands.deny = ["create_invoice"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-save-import-template"
+description = "Enables the save_import_template command without any pre-configured scope."
+commands.allow = ["save_import_template"]
+
+[[permission]]
+identifier = "deny-save-import-template"
+description = "Denies the save_import_template command without any pre-configured scope."
+commands.deny = ["save_import_template"]

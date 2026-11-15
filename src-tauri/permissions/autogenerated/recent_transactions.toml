@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-recent-transactions"
+description = "Enables the recent_transactions command without any pre-configured scope."
+commands.allow = ["recent_transactions"]
+
+[[permission]]
+identifier = "deny-recent-transactions"
+description = "Denies the recent_transactions command without any pre-configured scope."
+commands.deny = ["recent_transactions"]

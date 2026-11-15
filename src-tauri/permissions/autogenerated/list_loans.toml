@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-list-loans"
+description = "Enables the list_loans command without any pre-configured scope."
+commands.allow = ["list_loans"]
+
+[[permission]]
+identifier = "deny-list-loans"
+description = "Denies the list_loans command without any pre-configured scope."
+commands.deny = ["list_loans"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-create-party"
+description = "Enables the create_party command without any pre-configured scope."
+commands.allow = ["create_party"]
+
+[[permission]]
+identifier = "deny-create-party"
+description = "Denies the create_party command without any pre-configured scope."
+commands.deny = ["create_party"]

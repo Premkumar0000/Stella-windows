@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-list-journals"
+description = "Enables the list_journals command without any pre-configured scope."
+commands.allow = ["list_journals"]
+
+[[permission]]
+identifier = "deny-list-journals"
+description = "Denies the list_journals command without any pre-configured scope."
+commands.deny = ["list_journals"]

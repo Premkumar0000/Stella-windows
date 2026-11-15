@@ -1,0 +1,108 @@
+/*
+ * Stella design tokens.
+ * Brand: primary green #064734, secondary light green #E0FFC2.
+ * Use brand colours for primary actions, active navigation and key highlights — not everywhere.
+ */
+:root {
+	/* Brand */
+	--green-950: #032a1f;
+	--green-900: #064734; /* primary */
+	--green-800: #0a5a42;
+	--green-700: #0f6e51;
+	--green-600: #1a8561;
+	--lime-500: #6faa3c; /* from the logo's leaf gradient; accents only */
+	--lime-200: #e0ffc2; /* secondary */
+	--lime-100: #effff0;
+	--lime-50: #f6fff0;
+
+	/* Neutrals (slightly green-tinted greys) */
+	--gray-0: #ffffff;
+	--gray-25: #fafbfa;
+	--gray-50: #f4f6f5;
+	--gray-100: #eaeeec;
+	--gray-200: #d9dfdc;
+	--gray-300: #bcc5c1;
+	--gray-400: #8e9995;
+	--gray-500: #66726d;
+	--gray-600: #4b5652;
+	--gray-700: #343d3a;
+	--gray-800: #222927;
+	--gray-900: #141917;
+
+	/* Status */
+	--success-600: #1f8a4c;
+	--success-50: #e8f6ee;
+	--warning-600: #a95407;
+	--warning-50: #fff5e5;
+	--danger-600: #c0362c;
+	--danger-50: #fdeeec;
+	--info-600: #1d5fa8;
+	--info-50: #eaf2fb;
+
+	/* Semantic */
+	--color-bg: var(--gray-50);
+	--color-surface: var(--gray-0);
+	--color-surface-muted: var(--gray-25);
+	--color-border: var(--gray-200);
+	--color-border-strong: var(--gray-300);
+	--color-text: var(--gray-900);
+	--color-text-muted: var(--gray-500);
+	--color-text-subtle: var(--gray-400);
+	--color-primary: var(--green-900);
+	--color-primary-hover: var(--green-800);
+	--color-primary-text: #ffffff;
+	--color-accent-bg: var(--lime-200);
+	--color-accent-text: var(--green-900);
+	--color-focus: #2f9b6f;
+
+	/* Typography — Roboto, bundled with the app (no network needed). Segoe UI / system fonts are
+	   only fallbacks for glyphs Roboto does not include. */
+	--font-sans: 'Roboto', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Noto Sans', Arial, sans-serif;
+	--font-mono: 'Roboto Mono', ui-monospace, Consolas, monospace;
+	--text-xs: 0.75rem;
+	--text-sm: 0.8125rem;
+	--text-base: 0.875rem;
+	--text-md: 1rem;
+	--text-lg: 1.125rem;
+	--text-xl: 1.375rem;
+	--text-2xl: 1.75rem;
+	--weight-regular: 400;
+	--weight-medium: 500;
+	--weight-semibold: 500;
+	--weight-bold: 700;
+
+	/* Spacing (4px grid) */
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 20px;
+	--space-6: 24px;
+	--space-8: 32px;
+	--space-10: 40px;
+	--space-12: 48px;
+
+	/* Shape & depth */
+	--radius-sm: 3px;
+	--radius-md: 4px;
+	--radius-lg: 6px;
+	--radius-full: 999px;
+	--shadow-sm: none;
+	--shadow-md: 0 1px 3px rgb(20 25 23 / 0.08);
+	--shadow-lg: 0 8px 24px rgb(20 25 23 / 0.12);
+
+	/* Layout */
+	--sidebar-width: 232px;
+	--topbar-height: 68px;
+	--control-height: 36px;
+
+	/* Motion: short and subtle */
+	--ease: cubic-bezier(0.2, 0, 0, 1);
+	--duration-fast: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--duration-fast: 0ms;
+	}
+}
