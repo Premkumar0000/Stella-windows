@@ -14,7 +14,7 @@ def camel(s):
 
 commands = {}
 for f in rust_files:
-    src = f.read_text()
+    src = f.read_text(encoding="utf-8")
     for m in re.finditer(r"#\[tauri::command\]\s*pub async fn (\w+)(?:<[^>]*>)?\((.*?)\)\s*->", src, re.S):
         name, params = m.group(1), m.group(2)
         args = {}
@@ -33,15 +33,15 @@ for f in rust_files:
         real = {camel(k): (t.startswith("Option<")) for k, t in args.items() if not any(s in t for s in skip_types)}
         commands[name] = (real, f.name)
 
-lib = (root / "src-tauri/src/lib.rs").read_text()
+lib = (root / "src-tauri/src/lib.rs").read_text(encoding="utf-8")
 registered = set(re.findall(r"(?:commands|modules|extras)::(\w+),", lib))
-build = set(re.findall(r'"(\w+)",', (root / "src-tauri/build.rs").read_text()))
-cap = set(p.removeprefix("allow-").replace("-", "_") for p in json.loads((root / "src-tauri/capabilities/main.json").read_text())["permissions"])
+build = set(re.findall(r'"(\w+)",', (root / "src-tauri/build.rs").read_text(encoding="utf-8")))
+cap = set(p.removeprefix("allow-").replace("-", "_") for p in json.loads((root / "src-tauri/capabilities/main.json").read_text(encoding="utf-8"))["permissions"])
 
 problems = []
 calls = 0
 for f in [*(root / "src").rglob("*.ts"), *(root / "src").rglob("*.svelte")]:
-    src = f.read_text()
+    src = f.read_text(encoding="utf-8")
     for m in re.finditer(r"call<[^(]*>\(\s*'(\w+)'\s*(?:,\s*\{([^}]*)\})?\s*\)|call\(\s*'(\w+)'\s*(?:,\s*\{([^}]*)\})?\s*\)", src, re.S):
         name = m.group(1) or m.group(3)
         body = m.group(2) if m.group(1) else m.group(4)
@@ -67,7 +67,7 @@ for f in [*(root / "src").rglob("*.ts"), *(root / "src").rglob("*.svelte")]:
 
 used = set()
 for f in [*(root / "src").rglob("*.ts"), *(root / "src").rglob("*.svelte")]:
-    used |= set(re.findall(r"call(?:<[^(]*>)?\(\s*'(\w+)'", f.read_text(), re.S))
+    used |= set(re.findall(r"call(?:<[^(]*>)?\(\s*'(\w+)'", f.read_text(encoding="utf-8"), re.S))
 unused = sorted(set(commands) - used)
 print(f"Rust commands: {len(commands)} · frontend calls checked: {calls}")
 print(f"Commands not called from the UI: {', '.join(unused) if unused else 'none'}")
