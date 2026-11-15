@@ -34,3 +34,4 @@ objc2-foundation = { version = "0.3", features = ["NSURL", "NSString", "NSDictio
 objc2-web-kit = { version = "0.3", features = ["WKWebView", "objc2-app-kit"] }
 
 [target.'cfg(target_os = "windows")'.dependencies]
+windows-native-keyring-store = "1"
