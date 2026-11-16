@@ -28,6 +28,8 @@ pub enum DbError {
     MigrationTampered(i64),
     #[error("security error: {0}")]
     Crypto(String),
+    #[error("could not save a safety copy before upgrading: {0}")]
+    SafetyCopy(String),
 }
 
 pub type Result<T> = std::result::Result<T, DbError>;
@@ -48,6 +50,7 @@ impl DbError {
             DbError::NewerSchema { .. } => "newer_schema",
             DbError::MigrationTampered(_) => "migration_tampered",
             DbError::Crypto(_) => "security",
+            DbError::SafetyCopy(_) => "upgrade_backup",
         }
     }
 
@@ -56,6 +59,10 @@ impl DbError {
         match self {
             DbError::Sqlite(_) => "Something went wrong while saving. Your data was not changed.".into(),
             DbError::Crypto(_) => "A security check failed. Your data was not changed.".into(),
+            DbError::SafetyCopy(_) => "Stella could not save a safety copy of your data before updating it, so it \
+                                       did not update. Your data was not changed. Free some disk space and open \
+                                       Stella again."
+                .into(),
             other => other.to_string(),
         }
     }
