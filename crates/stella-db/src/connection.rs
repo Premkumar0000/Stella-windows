@@ -135,8 +135,14 @@ fn save_upgrade_copy(conn: &Connection, path: &Path, current: i64) -> Result<Pat
     let name = format!("stella-{stamp:015}-schema{current}-before-schema{}.db", latest_schema_version());
     let target = dir.join(&name);
     let partial = dir.join(format!("{name}.partial"));
-    std::fs::copy(path, &partial).map_err(fail)?;
-    std::fs::File::open(&partial).and_then(|f| f.sync_all()).map_err(fail)?;
+    // Copy through std file handles: on Windows they open with read/write sharing, so the copy
+    // works while this connection holds the database open (plain CopyFile can be refused).
+    {
+        let mut src = std::fs::File::open(path).map_err(fail)?;
+        let mut dst = std::fs::File::create(&partial).map_err(fail)?;
+        std::io::copy(&mut src, &mut dst).map_err(fail)?;
+        dst.sync_all().map_err(fail)?;
+    }
     let original = std::fs::metadata(path).map_err(fail)?.len();
     let copied = std::fs::metadata(&partial).map_err(fail)?.len();
     if original != copied {
