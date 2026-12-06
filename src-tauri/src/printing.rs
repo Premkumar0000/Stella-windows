@@ -110,3 +110,39 @@ pub fn wait_for_file(path: &std::path::Path, timeout: std::time::Duration) -> bo
     }
     false
 }
+
+/// Development only: saves a PNG snapshot of the web view (used for README screenshots).
+/// Captures only Stella's own web content, so it needs no screen-recording permission.
+#[cfg(all(debug_assertions, target_os = "macos"))]
+pub fn snapshot_png(window: &tauri::WebviewWindow, out: PathBuf) -> Result<(), String> {
+    let (tx, rx) = std::sync::mpsc::channel::<Result<(), String>>();
+    window
+        .with_webview(move |pv| {
+            use objc2_app_kit::{NSBitmapImageFileType, NSBitmapImageRep, NSImage};
+            use objc2_foundation::{NSDictionary, NSError};
+            use objc2_web_kit::WKWebView;
+            // SAFETY: on macOS `inner()` is the live WKWebView; this closure runs on the main thread.
+            unsafe {
+                let wk: &WKWebView = &*pv.inner().cast::<WKWebView>();
+                let tx2 = tx.clone();
+                let out2 = out.clone();
+                let block = block2::RcBlock::new(move |img: *mut NSImage, _err: *mut NSError| {
+                    let res = (|| {
+                        let img = img.as_ref().ok_or("no image")?;
+                        let tiff = img.TIFFRepresentation().ok_or("no tiff")?;
+                        let rep = NSBitmapImageRep::imageRepWithData(&tiff).ok_or("no bitmap")?;
+                        let props = NSDictionary::new();
+                        let png = rep
+                            .representationUsingType_properties(NSBitmapImageFileType::PNG, &props)
+                            .ok_or("no png")?;
+                        std::fs::write(&out2, png.to_vec()).map_err(|_| "write failed")?;
+                        Ok::<(), &str>(())
+                    })();
+                    let _ = tx2.send(res.map_err(|e| e.to_string()));
+                });
+                wk.takeSnapshotWithConfiguration_completionHandler(None, &block);
+            }
+        })
+        .map_err(|e| e.to_string())?;
+    rx.recv_timeout(std::time::Duration::from_secs(15)).map_err(|_| "snapshot timed out".to_string())?
+}

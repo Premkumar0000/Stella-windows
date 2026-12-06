@@ -138,18 +138,18 @@ pub fn seed(conn: &Connection, business_id: &str, user_id: &str) -> Result<DemoS
     }
 
     let item_defs = [
-        I { name: "Sona Masoori Rice 25kg", hsn: "1006", unit: "BAG", sale: 1_650_00, buy: 1_420_00, gst: 500, open_qty: 40, low: 10, cat: "Grains" },
-        I { name: "Toor Dal 1kg", hsn: "0713", unit: "PCS", sale: 165_00, buy: 138_00, gst: 500, open_qty: 120, low: 30, cat: "Pulses" },
-        I { name: "Sunflower Oil 1L", hsn: "1512", unit: "BTL", sale: 155_00, buy: 128_00, gst: 500, open_qty: 150, low: 40, cat: "Oils" },
-        I { name: "Wheat Atta 10kg", hsn: "1101", unit: "BAG", sale: 460_00, buy: 395_00, gst: 500, open_qty: 60, low: 15, cat: "Grains" },
-        I { name: "Sugar 1kg", hsn: "1701", unit: "PCS", sale: 48_00, buy: 41_00, gst: 500, open_qty: 200, low: 50, cat: "Essentials" },
-        I { name: "Tea Powder 500g", hsn: "0902", unit: "PAC", sale: 285_00, buy: 236_00, gst: 500, open_qty: 80, low: 20, cat: "Beverages" },
-        I { name: "Red Chilli Powder 200g", hsn: "0904", unit: "PAC", sale: 72_00, buy: 55_00, gst: 500, open_qty: 100, low: 25, cat: "Spices" },
-        I { name: "Turmeric Powder 200g", hsn: "0910", unit: "PAC", sale: 58_00, buy: 44_00, gst: 500, open_qty: 100, low: 25, cat: "Spices" },
-        I { name: "Pure Ghee 1L", hsn: "0405", unit: "BTL", sale: 640_00, buy: 560_00, gst: 500, open_qty: 30, low: 8, cat: "Dairy" },
-        I { name: "Fresh Paneer 1kg", hsn: "0406", unit: "KGS", sale: 380_00, buy: 320_00, gst: 0, open_qty: 0, low: 5, cat: "Dairy" },
-        I { name: "Aerated Drink 750ml", hsn: "2202", unit: "BTL", sale: 45_00, buy: 30_00, gst: 4000, open_qty: 96, low: 24, cat: "Beverages" },
-        I { name: "Dishwash Liquid 500ml", hsn: "3402", unit: "BTL", sale: 110_00, buy: 82_00, gst: 1800, open_qty: 48, low: 12, cat: "Household" },
+        I { name: "Sona Masoori Rice 25kg", hsn: "1006", unit: "BAG", sale: 1_650_00, buy: 1_420_00, gst: 500, open_qty: 180, low: 10, cat: "Grains" },
+        I { name: "Toor Dal 1kg", hsn: "0713", unit: "PCS", sale: 165_00, buy: 138_00, gst: 500, open_qty: 520, low: 30, cat: "Pulses" },
+        I { name: "Sunflower Oil 1L", hsn: "1512", unit: "BTL", sale: 155_00, buy: 128_00, gst: 500, open_qty: 520, low: 40, cat: "Oils" },
+        I { name: "Wheat Atta 10kg", hsn: "1101", unit: "BAG", sale: 460_00, buy: 395_00, gst: 500, open_qty: 240, low: 15, cat: "Grains" },
+        I { name: "Sugar 1kg", hsn: "1701", unit: "PCS", sale: 48_00, buy: 41_00, gst: 500, open_qty: 600, low: 50, cat: "Essentials" },
+        I { name: "Tea Powder 500g", hsn: "0902", unit: "PAC", sale: 285_00, buy: 236_00, gst: 500, open_qty: 420, low: 20, cat: "Beverages" },
+        I { name: "Red Chilli Powder 200g", hsn: "0904", unit: "PAC", sale: 72_00, buy: 55_00, gst: 500, open_qty: 420, low: 25, cat: "Spices" },
+        I { name: "Turmeric Powder 200g", hsn: "0910", unit: "PAC", sale: 58_00, buy: 44_00, gst: 500, open_qty: 420, low: 25, cat: "Spices" },
+        I { name: "Pure Ghee 1L", hsn: "0405", unit: "BTL", sale: 640_00, buy: 560_00, gst: 500, open_qty: 140, low: 8, cat: "Dairy" },
+        I { name: "Fresh Paneer 1kg", hsn: "0406", unit: "KGS", sale: 380_00, buy: 320_00, gst: 0, open_qty: 320, low: 5, cat: "Dairy" },
+        I { name: "Aerated Drink 750ml", hsn: "2202", unit: "BTL", sale: 45_00, buy: 30_00, gst: 4000, open_qty: 480, low: 24, cat: "Beverages" },
+        I { name: "Dishwash Liquid 500ml", hsn: "3402", unit: "BTL", sale: 110_00, buy: 82_00, gst: 1800, open_qty: 420, low: 12, cat: "Household" },
     ];
     let start = days_back(today, 125);
     let mut item_rows = vec![];
@@ -226,7 +226,7 @@ pub fn seed(conn: &Connection, business_id: &str, user_id: &str) -> Result<DemoS
             holder_name: None,
             upi_id: Some("foodstore@sbi".into()),
             print_on_invoice: true,
-            opening_balance: 1_25_000_00,
+            opening_balance: 8_00_000_00,
             opening_date: Some(start.iso()),
         },
     )?;

@@ -13,10 +13,57 @@ use tauri::Manager;
 
 use state::{AppState, DbState};
 
+/// The per-user app data folder. Development builds may point it elsewhere with `STELLA_DATA_DIR`
+/// (used to make screenshots from a separate, invented business).
+fn data_dir(app: &tauri::AppHandle) -> Result<std::path::PathBuf, tauri::Error> {
+    #[cfg(debug_assertions)]
+    if let Ok(d) = std::env::var("STELLA_DATA_DIR") {
+        return Ok(std::path::PathBuf::from(d));
+    }
+    app.path().app_data_dir()
+}
+
+/// Development only: `STELLA_DEMO_SETUP=1` creates an invented owner and business in an empty database.
+#[cfg(debug_assertions)]
+fn demo_setup_if_requested(db: &DbState) {
+    if std::env::var("STELLA_DEMO_SETUP").as_deref() != Ok("1") {
+        return;
+    }
+    let DbState::Ready(conn) = db else { return };
+    if stella_db::auth::has_users(conn).unwrap_or(true) {
+        return;
+    }
+    // Random throwaway password: the screenshot tour signs in without it.
+    let Ok(rnd) = stella_db::DbKey::generate() else { return };
+    let password = format!("Dv{}!9", &rnd.to_hex()[..24]);
+    let res = stella_db::auth::create_owner(conn, "owner", "Arjun Rao", &password).and_then(|u| {
+        stella_db::business::create(
+            conn,
+            &u.id,
+            &stella_db::business::NewBusiness {
+                name: "Lotus General Stores".into(),
+                legal_name: Some("Lotus General Stores".into()),
+                gst_registration: "regular".into(),
+                gstin: Some("37AAJFL4821Q1ZP".into()),
+                state_code: "37".into(),
+                address_line1: Some("12-4-56, Main Road".into()),
+                address_line2: None,
+                city: Some("Vijayawada".into()),
+                pincode: Some("520002".into()),
+                phone: Some("9000012345".into()),
+                email: None,
+                fy_start_month: 4,
+                books_start_date: "2026-04-01".into(),
+            },
+        )
+    });
+    eprintln!("[stella] demo setup: {:?}", res.map(|b| b.name));
+}
+
 /// Opens the encrypted database in the per-user app data directory
 /// (never the installation directory, so updates cannot touch business data).
 fn open_database(app: &tauri::AppHandle) -> DbState {
-    let dir = match app.path().app_data_dir() {
+    let dir = match data_dir(app) {
         Ok(d) => d,
         Err(_) => return DbState::Failed { code: "storage", message: "Could not find the app data folder.".into() },
     };
@@ -174,6 +221,75 @@ fn pdf_selftest(app: tauri::AppHandle) {
     });
 }
 
+/// Development only: `STELLA_SCREENSHOTS=<folder>` snapshots the sign-in screen, then signs in as the
+/// owner and snapshots each main page as PNG. Used for README screenshots.
+#[cfg(all(debug_assertions, target_os = "macos"))]
+fn screenshot_tour(app: tauri::AppHandle) {
+    let Ok(dir) = std::env::var("STELLA_SCREENSHOTS") else { return };
+    std::thread::spawn(move || {
+        let dir = std::path::PathBuf::from(dir);
+        let _ = std::fs::create_dir_all(&dir);
+        let shot = |i: usize, name: &str| {
+            let Some(win) = app.get_webview_window("main") else { return };
+            let out = dir.join(format!("{i:02}-{name}.png"));
+            let res = printing::snapshot_png(&win, out);
+            eprintln!("[stella] screenshot {name}: {res:?}");
+        };
+        std::thread::sleep(std::time::Duration::from_secs(6));
+        shot(0, "signin");
+        let state = app.state::<AppState>();
+        let picked = state.with_db(|conn| {
+            let (uid, uname, dname): (String, String, String) = conn
+                .query_row("SELECT id, username, display_name FROM users WHERE is_owner = 1", [], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
+                .map_err(|e| api::ApiError::new("screens", e.to_string()))?;
+            let bid: String = conn
+                .query_row("SELECT id FROM businesses WHERE archived_at IS NULL ORDER BY created_at LIMIT 1", [], |r| r.get(0))
+                .map_err(|e| api::ApiError::new("screens", e.to_string()))?;
+            let doc: String = conn
+                .query_row(
+                    "SELECT d.id FROM documents d WHERE d.business_id = ?1 AND d.doc_type = 'sale_invoice' AND d.status = 'issued'
+                     ORDER BY (SELECT count(*) FROM document_lines l WHERE l.document_id = d.id) DESC, d.doc_date DESC LIMIT 1",
+                    [&bid],
+                    |r| r.get(0),
+                )
+                .map_err(|e| api::ApiError::new("screens", e.to_string()))?;
+            Ok((uid, uname, dname, bid, doc))
+        });
+        let Ok((uid, uname, dname, bid, doc)) = picked else {
+            eprintln!("[stella] screenshots: no sample data");
+            return;
+        };
+        if let Ok(mut s) = state.session.lock() {
+            *s = Some(state::Session {
+                user: stella_db::auth::UserInfo { id: uid, username: uname, display_name: dname, is_owner: true, has_pin: false },
+                business_id: Some(bid),
+                locked: false,
+                last_activity: std::time::Instant::now(),
+            });
+        }
+        let Some(win) = app.get_webview_window("main") else { return };
+        let pages = [
+            ("dashboard", "/".to_string()),
+            ("new-invoice", "/documents/new?type=sale_invoice".to_string()),
+            ("invoice", format!("/documents/{doc}")),
+            ("sales", "/sales".to_string()),
+            ("parties", "/parties".to_string()),
+            ("items", "/items".to_string()),
+            ("cash-bank", "/cash-bank".to_string()),
+            ("expenses", "/expenses".to_string()),
+            ("gst", "/gst".to_string()),
+            ("reports", "/reports?r=profit_loss".to_string()),
+            ("settings", "/settings".to_string()),
+        ];
+        for (i, (name, url)) in pages.iter().enumerate() {
+            let _ = win.eval(&format!("location.href = '{url}'"));
+            std::thread::sleep(std::time::Duration::from_secs(5));
+            shot(i + 1, name);
+        }
+        eprintln!("[stella] screenshots done");
+    });
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -182,10 +298,14 @@ pub fn run() {
         .setup(|app| {
             let db = open_database(app.handle());
             #[cfg(debug_assertions)]
+            demo_setup_if_requested(&db);
+            #[cfg(debug_assertions)]
             seed_demo_if_requested(&db);
             #[cfg(debug_assertions)]
             pdf_selftest(app.handle().clone());
-            let db_path = app.path().app_data_dir().ok().map(|d| d.join("stella.db"));
+            #[cfg(all(debug_assertions, target_os = "macos"))]
+            screenshot_tour(app.handle().clone());
+            let db_path = data_dir(app.handle()).ok().map(|d| d.join("stella.db"));
             app.manage(AppState {
                 db: Mutex::new(db),
                 session: Mutex::new(None),
