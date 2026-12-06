@@ -10,8 +10,13 @@ Works fully offline · Data encrypted on your PC · Built for Indian GST
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011-064734)
 ![macOS 11+](https://img.shields.io/badge/macOS-11%2B-064734)
 ![Offline](https://img.shields.io/badge/internet-not%20required-E0FFC2?labelColor=064734)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-064734)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/Premkumar0000/Stella-windows?style=social)](https://github.com/Premkumar0000/Stella-windows/stargazers)
 
 [Features](#features) · [Screenshots](#screenshots) · [Install](#install-stella) · [Getting started](#getting-started) · [How it works](#how-it-works) · [Security](#your-data-and-security) · [FAQ](#faq) · [Contact](#contact)
+
+**⭐ If Stella is useful to you, please give it a star — it helps other businesses find it.**<br>
+**☕ Saving you time and money? [Buy me a coffee](#support-stella) — it keeps Stella growing.**
 
 <br>
 
@@ -25,8 +30,8 @@ Works fully offline · Data encrypted on your PC · Built for Indian GST
 
 | | |
 |---|---|
-| **One complete edition** | Every feature for every customer. No plans, no trials, no locked features. |
-| **Pay once, use forever** | The licence never expires. No monthly subscription. |
+| **Free and open source** | Every feature, free, under the MIT licence. No plans, no trials, no locked features. |
+| **No subscription** | Nothing to renew, nothing expires. Read, change and improve the code yourself. |
 | **No internet needed** | Billing, stock, GST and reports all work offline. Your data never leaves your computer. |
 | **Encrypted by default** | The business database is encrypted on disk; the key is kept in Windows Credential Manager / macOS Keychain. |
 | **Correct numbers** | Money is calculated in exact paise, never rounded floating point. Every transaction is posted to a double-entry ledger, so the balance sheet always balances. |
@@ -163,16 +168,17 @@ Works fully offline · Data encrypted on your PC · Built for Indian GST
 
 ### Get the installer
 
-Stella is installed personally by the Stella team for each customer, usually from a USB pen drive.
-To buy a licence or book an installation, email **[premthadi25@gmail.com](mailto:premthadi25@gmail.com?subject=Stella%20licence)**.
+Every push to `main` builds the Windows installer automatically:
 
-> **Developers / testers:** every push to `main` builds a Windows installer automatically. Open the latest run under
-> [Actions](https://github.com/Premkumar0000/Stella-windows/actions), scroll to **Artifacts**, download
-> **Stella-Windows-installer** and unzip it (a GitHub sign-in is required to download artifacts).
+1. Open the latest successful run under [Actions](https://github.com/Premkumar0000/Stella-windows/actions) (a free GitHub sign-in is needed to download).
+2. Scroll to **Artifacts** and download **Stella-Windows-installer**.
+3. Unzip it to get `Stella_x.y.z_x64-setup.exe`. Copy it to a pen drive to install on a computer without internet.
+
+You can also [build it yourself](#for-developers). Need help installing it at your shop? Email **[premthadi25@gmail.com](mailto:premthadi25@gmail.com?subject=Stella%20installation)**.
 
 ### Install on Windows
 
-1. Copy `Stella_x.y.z_x64-setup.exe` from the pen drive to the computer (or run it directly from the drive).
+1. Copy `Stella_x.y.z_x64-setup.exe` to the computer (or run it straight from the pen drive).
 2. Double-click it. If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**.
 3. Follow the installer. Stella installs for the current Windows user — no administrator password needed.
 4. Open **Stella** from the Start menu or the desktop shortcut.
@@ -300,9 +306,9 @@ No. Installing, billing, printing, GST and reports all work offline. Internet is
 </details>
 
 <details>
-<summary><b>Does the licence expire?</b></summary>
+<summary><b>Is Stella really free?</b></summary>
 
-No. You pay once and every feature stays available for as long as you use Stella.
+Yes. Stella is open source under the MIT licence: free to use in your business, with every feature included and nothing that expires. If it helps you, a ⭐ star or a coffee is always appreciated.
 </details>
 
 <details>
@@ -332,7 +338,7 @@ Yes. Take a backup on the old computer, install Stella on the new one and restor
 <details>
 <summary><b>Windows says "Windows protected your PC". Is it safe?</b></summary>
 
-This message appears for apps that are not yet code-signed. Click <b>More info → Run anyway</b>. Only install Stella from the installer your Stella provider gives you.
+This message appears for apps that are not yet code-signed. Click <b>More info → Run anyway</b>. Only install Stella from this repository's official builds or one you built yourself.
 </details>
 
 ---
@@ -396,11 +402,22 @@ docs/                architecture notes, release checks, upgrade guide, screensh
 
 </details>
 
+## Support Stella
+
+Stella is free and built in spare time. If it helps your business:
+
+- ⭐ **Star this repository** — it takes one click and helps others discover Stella.
+- ☕ **Buy me a coffee** — email [premthadi25@gmail.com](mailto:premthadi25@gmail.com?subject=Coffee%20for%20Stella) and I'll send the details.
+- 🐞 **Report bugs and ideas** in [Issues](https://github.com/Premkumar0000/Stella-windows/issues).
+- 🔧 **Contribute** — pull requests are welcome.
+
+Thank you! 🙏
+
 ## Contact
 
-For licences, installation, training or support, email **[premthadi25@gmail.com](mailto:premthadi25@gmail.com)**.
+For installation help, training or questions, email **[premthadi25@gmail.com](mailto:premthadi25@gmail.com)**.
 
 ## Licence
 
-Copyright © 2026 Stella. All rights reserved.
-The source code is published for transparency. It is not open source: no permission is granted to copy, modify, distribute, sell or use it to run a business without a licence from the Stella team ([premthadi25@gmail.com](mailto:premthadi25@gmail.com)).
+Stella is open source under the [MIT licence](LICENSE). Copyright © 2026 Prem Kumar.
+You are free to use, copy, modify and share it, including in your business.
