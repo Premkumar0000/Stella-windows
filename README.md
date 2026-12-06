@@ -6,11 +6,14 @@
 
 Works fully offline · Data encrypted on your PC · Built for Indian GST
 
+Made by **Prem Kumar** · [Portfolio](https://portifolio-delta-three-90.vercel.app/) · [Email](mailto:premthadi25@gmail.com)
+
 [![Build](https://github.com/Premkumar0000/Stella-windows/actions/workflows/build.yml/badge.svg)](https://github.com/Premkumar0000/Stella-windows/actions/workflows/build.yml)
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011-064734)
 ![macOS 11+](https://img.shields.io/badge/macOS-11%2B-064734)
 ![Offline](https://img.shields.io/badge/internet-not%20required-E0FFC2?labelColor=064734)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-064734)](LICENSE)
+[![Portfolio](https://img.shields.io/badge/portfolio-Prem%20Kumar-064734)](https://portifolio-delta-three-90.vercel.app/)
 [![GitHub stars](https://img.shields.io/github/stars/Premkumar0000/Stella-windows?style=social)](https://github.com/Premkumar0000/Stella-windows/stargazers)
 
 [Features](#features) · [Screenshots](#screenshots) · [Install](#install-stella) · [Getting started](#getting-started) · [How it works](#how-it-works) · [Security](#your-data-and-security) · [FAQ](#faq) · [Contact](#contact)
@@ -415,7 +418,10 @@ Thank you! 🙏
 
 ## Contact
 
-For installation help, training or questions, email **[premthadi25@gmail.com](mailto:premthadi25@gmail.com)**.
+Stella is built by **Prem Kumar**.
+
+- 🌐 Portfolio: **[portifolio-delta-three-90.vercel.app](https://portifolio-delta-three-90.vercel.app/)**
+- ✉️ Email: **[premthadi25@gmail.com](mailto:premthadi25@gmail.com)** — installation help, training or questions
 
 ## Licence
 
