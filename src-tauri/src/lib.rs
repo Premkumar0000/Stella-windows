@@ -36,7 +36,7 @@ fn demo_setup_if_requested(db: &DbState) {
     // Random throwaway password: the screenshot tour signs in without it.
     let Ok(rnd) = stella_db::DbKey::generate() else { return };
     let password = format!("Dv{}!9", &rnd.to_hex()[..24]);
-    let res = stella_db::auth::create_owner(conn, "owner", "Arjun Rao", &password).and_then(|u| {
+    let res = stella_db::auth::create_owner(conn, "owner", "Prem Kumar", &password).and_then(|u| {
         stella_db::business::create(
             conn,
             &u.id,

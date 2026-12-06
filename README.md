@@ -11,7 +11,7 @@ Works fully offline · Data encrypted on your PC · Built for Indian GST
 ![macOS 11+](https://img.shields.io/badge/macOS-11%2B-064734)
 ![Offline](https://img.shields.io/badge/internet-not%20required-E0FFC2?labelColor=064734)
 
-[Features](#features) · [Screenshots](#screenshots) · [Install](#install-stella) · [Getting started](#getting-started) · [How it works](#how-it-works) · [Security](#your-data-and-security) · [FAQ](#faq)
+[Features](#features) · [Screenshots](#screenshots) · [Install](#install-stella) · [Getting started](#getting-started) · [How it works](#how-it-works) · [Security](#your-data-and-security) · [FAQ](#faq) · [Contact](#contact)
 
 <br>
 
@@ -163,7 +163,8 @@ Works fully offline · Data encrypted on your PC · Built for Indian GST
 
 ### Get the installer
 
-Stella is installed personally by the Stella team for each customer, usually from a USB pen drive. Contact your Stella provider to buy a licence.
+Stella is installed personally by the Stella team for each customer, usually from a USB pen drive.
+To buy a licence or book an installation, email **[premthadi25@gmail.com](mailto:premthadi25@gmail.com?subject=Stella%20licence)**.
 
 > **Developers / testers:** every push to `main` builds a Windows installer automatically. Open the latest run under
 > [Actions](https://github.com/Premkumar0000/Stella-windows/actions), scroll to **Artifacts**, download
@@ -395,7 +396,11 @@ docs/                architecture notes, release checks, upgrade guide, screensh
 
 </details>
 
+## Contact
+
+For licences, installation, training or support, email **[premthadi25@gmail.com](mailto:premthadi25@gmail.com)**.
+
 ## Licence
 
 Copyright © 2026 Stella. All rights reserved.
-The source code is published for transparency. It is not open source: no permission is granted to copy, modify, distribute, sell or use it to run a business without a licence from the Stella team.
+The source code is published for transparency. It is not open source: no permission is granted to copy, modify, distribute, sell or use it to run a business without a licence from the Stella team ([premthadi25@gmail.com](mailto:premthadi25@gmail.com)).
